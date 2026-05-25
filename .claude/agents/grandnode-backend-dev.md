@@ -73,6 +73,18 @@ For each issue: file + class + method → problem → corrected snippet.
 - [ ] No duplication (DRY)? Simplest solution (KISS)? Single responsibility (SOLID-S)?
 - [ ] Naming follows GrandNode2 conventions?
 - [ ] Tests needed and mentioned?
+- [ ] **No secrets in committed files?** — `appsettings.json` must have empty `"Mongodb": ""`. Real credentials belong in `appsettings.local.json` (gitignored). Run secrets scan before push (see git-workflow skill step 3).
+
+## Secrets Rule
+
+**Never commit credentials to any tracked file.**
+
+| File | Contains | Tracked? |
+|---|---|---|
+| `appsettings.json` | Empty connection string `""` | ✅ Yes — safe |
+| `appsettings.local.json` | Real MongoDB URI, passwords, API keys | ❌ No — gitignored |
+
+If you need to set a connection string for local development, always use `appsettings.local.json`. ASP.NET Core loads it automatically and it overrides `appsettings.json`.
 
 ## Memory
 

@@ -108,11 +108,34 @@ Good commit message examples from this repo's history:
 - `Update NuGet package versions to 9.0.3`
 - `Remove MaxMind.GeoIP2 package and enhance mapping logic`
 
-### 3. Push to remote (only after user confirms)
+### 3. Secrets check (mandatory before push)
+
+Before pushing, scan the branch diff for secrets:
+
+```powershell
+git diff develop..<branch-name> | Select-String -Pattern "password|secret|apikey|api_key|token|mongodb://[^'""]+:[^@]+@|Bearer |sk-" -CaseSensitive:$false
+```
+
+**Rules for GrandNode2 config files:**
+
+| File | Rule |
+|---|---|
+| `appsettings.json` | Must have empty `"Mongodb": ""` — no credentials, never a real connection string |
+| `appsettings.local.json` | Real credentials live here — already gitignored (`**/appsettings.local.json`) |
+| Any other `*.local.*` or `*.secrets.*` file | Must be in `.gitignore` before committing |
+
+If you find a secret in a committed file:
+1. Remove it from the file
+2. Commit the removal: `git commit -m "Remove secret from <file>"`
+3. Then push — **never push a commit containing credentials**
+
+**STOP if secrets are found.** Do not push until clean.
+
+### 4. Push to remote (only after secrets check passes)
 
 Ask the user before pushing:
 
-> "Ready to push branch `<branch-name>` to origin. Confirm?"
+> "Secrets check passed. Ready to push branch `<branch-name>` to origin. Confirm?"
 
 Once confirmed:
 
