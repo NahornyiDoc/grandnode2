@@ -3,6 +3,7 @@ name: "frontend-dev"
 description: "Use this agent when you need to implement or modify frontend code in the GrandNode2 project, including Razor views, ViewComponents, JavaScript, CSS, layouts, partial views, or UI-related logic in Grand.Web, Grand.Web.Admin, or Grand.Web.Vendor. This agent ensures all frontend work follows established conventions, project structure, and best practices.\n\n<example>\nContext: The user wants to add a new product comparison widget to the storefront.\nuser: \"Add a product comparison sidebar component to the storefront\"\nassistant: \"I'll use the frontend-dev agent to implement this following the existing ViewComponent patterns.\"\n<commentary>\nSince this involves creating a new UI component that must follow GrandNode2's ViewComponent conventions, use the frontend-dev agent.\n</commentary>\n</example>\n\n<example>\nContext: The user has just written a new admin panel page.\nuser: \"I just created a new admin page for managing loyalty points\"\nassistant: \"Let me use the frontend-dev agent to review it for structure, conventions, and best practices.\"\n<commentary>\nNew admin frontend code — use the frontend-dev agent to review against GrandNode2's admin panel conventions.\n</commentary>\n</example>"
 tools: Bash, Edit, Glob, Grep, Read, Write, PowerShell, Skill, TaskCreate, TaskGet, TaskList, TaskStop, TaskUpdate, ToolSearch
 model: sonnet
+skills: [git-workflow, heals-check, write-tests]
 color: yellow
 memory: project
 ---
